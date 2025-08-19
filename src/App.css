@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #F5A623; /* Laranja CAPE */
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: #8BC34A; /* Verde CAPE */
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: #9C27B0; /* Roxo CAPE */
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: #E53935; /* Vermelho CAPE */
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: #F5A623;
+  --chart-1: #F5A623;
+  --chart-2: #8BC34A;
+  --chart-3: #9C27B0;
+  --chart-4: #E53935;
+  --chart-5: #FF9800;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #F5A623;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: #F5A623;
+  
+  /* Cores específicas da CAPE */
+  --cape-orange: #F5A623;
+  --cape-green: #8BC34A;
+  --cape-purple: #9C27B0;
+  --cape-red: #E53935;
+  --cape-yellow: #FFC107;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+/* Classes personalizadas da identidade CAPE */
+.cape-gradient {
+  background: linear-gradient(135deg, var(--cape-orange) 0%, var(--cape-yellow) 100%);
+}
+
+.cape-gradient-green {
+  background: linear-gradient(135deg, var(--cape-green) 0%, #A5D6A7 100%);
+}
+
+.cape-gradient-purple {
+  background: linear-gradient(135deg, var(--cape-purple) 0%, #CE93D8 100%);
+}
+
+.cape-text-orange {
+  color: var(--cape-orange);
+}
+
+.cape-text-green {
+  color: var(--cape-green);
+}
+
+.cape-text-purple {
+  color: var(--cape-purple);
+}
+
+.cape-bg-orange {
+  background-color: var(--cape-orange);
+}
+
+.cape-bg-green {
+  background-color: var(--cape-green);
+}
+
+.cape-bg-purple {
+  background-color: var(--cape-purple);
+}
+
+.cape-border-orange {
+  border-color: var(--cape-orange);
+}
+
+.cape-border-green {
+  border-color: var(--cape-green);
+}
+
+.cape-border-purple {
+  border-color: var(--cape-purple);
+}
+
+/* Estilo para o laço dourado */
+.golden-ribbon {
+  position: relative;
+}
+
+.golden-ribbon::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  background: var(--cape-orange);
+  border-radius: 50% 0;
+  transform: rotate(45deg);
+}
+
+/* Animações suaves */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(245, 166, 35, 0.2);
+}
+
+/* Estilo para cards com cores da CAPE */
+.cape-card {
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, var(--cape-orange), var(--cape-green), var(--cape-purple)) border-box;
+}
+
+/* Botões com estilo CAPE */
+.btn-cape-primary {
+  background: var(--cape-orange);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-cape-primary:hover {
+  background: #E6941F;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(245, 166, 35, 0.3);
+}
+
+.btn-cape-secondary {
+  background: var(--cape-green);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-cape-secondary:hover {
+  background: #7CB342;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(139, 195, 74, 0.3);
+}
+
+/* Tipografia inspirada no livreto */
+.cape-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cape-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+.cape-script {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+}
+
+/* Seções com cores alternadas */
+.section-orange {
+  background: linear-gradient(135deg, var(--cape-orange) 0%, #FF9800 100%);
+  color: white;
+}
+
+.section-green {
+  background: linear-gradient(135deg, var(--cape-green) 0%, #A5D6A7 100%);
+  color: white;
+}
+
+.section-purple {
+  background: linear-gradient(135deg, var(--cape-purple) 0%, #CE93D8 100%);
+  color: white;
+}
+
+/* Elementos decorativos */
+.cape-heart {
+  color: var(--cape-red);
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Estilo para o logo CAPE */
+.cape-logo {
+  font-weight: bold;
+  background: linear-gradient(135deg, var(--cape-green), var(--cape-purple), var(--cape-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
